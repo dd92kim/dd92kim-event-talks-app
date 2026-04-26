@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event Schedule</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .search-container input[type="text"] {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .schedule-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .talk-card {
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .talk-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .talk-card h2 {
+            margin-top: 0;
+            color: #34495e;
+            font-size: 1.5rem;
+        }
+
+        .talk-card .time {
+            font-weight: bold;
+            color: #2980b9;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .talk-card .speakers {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .talk-card .categories {
+            font-size: 0.9em;
+            color: #95a5a6;
+            margin-bottom: 10px;
+        }
+
+        .talk-card .category-tag {
+            background-color: #ecf0f1;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .talk-card .description {
+            font-size: 0.95rem;
+            color: #666;
+            display: none; /* Hidden by default */
+        }
+
+        .talk-card .description.show {
+            display: block;
+        }
+
+        .talk-card .toggle-description {
+            background: none;
+            border: none;
+            color: #2980b9;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9em;
+            padding: 0;
+            margin-top: 10px;
+            display: block;
+        }
+        
+        .lunch-break {
+            background-color: #fdf3e6;
+            border: 1px dashed #f39c12;
+            color: #d35400;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            main {
+                margin: 10px auto;
+                padding: 15px;
+            }
+
+            .search-container input[type="text"] {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Talks 2026</h1>
+        <p>A day of insightful technical discussions</p>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <input type="text" id="categorySearch" placeholder="Search by category...">
+        </div>
+
+        <div class="schedule-container" id="schedule">
+            <!-- Talks will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Talks Event. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const talksData = [
+            {
+                title: "Introduction to Quantum Computing",
+                speakers: ["Dr. Alice Johnson"],
+                category: ["Quantum Physics", "Computing"],
+                description: "An overview of the fundamental principles of quantum computing, its potential, and current challenges.",
+                duration: 60 // minutes
+            },
+            {
+                title: "Machine Learning in the Cloud",
+                speakers: ["Bob Williams", "Carol Davis"],
+                category: ["Machine Learning", "Cloud Computing", "AI"],
+                description: "Explore how to leverage cloud platforms for scalable machine learning model training and deployment.",
+                duration: 60 // minutes
+            },
+            {
+                title: "WebAssembly for Frontend Development",
+                speakers: ["David Green"],
+                category: ["Web Development", "Performance"],
+                description: "Discover the benefits of WebAssembly for performance-critical tasks in modern web applications.",
+                duration: 60 // minutes
+            },
+            {
+                title: "Blockchain Beyond Cryptocurrencies",
+                speakers: ["Eve Brown"],
+                category: ["Blockchain", "Distributed Systems"],
+                description: "A deep dive into enterprise blockchain solutions and their applications in various industries.",
+                duration: 60 // minutes
+            },
+            {
+                title: "DevOps Best Practices with Kubernetes",
+                speakers: ["Frank White", "Grace Black"],
+                category: ["DevOps", "Kubernetes", "Cloud Native"],
+                description: "Learn about the best practices for implementing DevOps pipelines using Kubernetes.",
+                duration: 60 // minutes
+            },
+            {
+                title: "The Future of AI Ethics",
+                speakers: ["Dr. Henry Wilson"],
+                category: ["AI", "Ethics", "Philosophy"],
+                description: "Discussing the ethical implications of advanced AI and the challenges of responsible AI development.",
+                duration: 60 // minutes
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const scheduleContainer = document.getElementById('schedule');
+            let currentTalkIndex = 0;
+            let currentTime = new Date();
+            currentTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+            const renderSchedule = (filteredTalks = talksData) => {
+                scheduleContainer.innerHTML = ''; // Clear existing schedule
+                currentTalkIndex = 0;
+                currentTime.setHours(10, 0, 0, 0); // Reset time for rendering
+
+                const formatTime = (date) => {
+                    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                };
+
+                filteredTalks.forEach((talk, index) => {
+                    if (index === 3) { // Insert lunch break after the 3rd talk
+                        const lunchStartTime = new Date(currentTime);
+                        const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60 * 1000); // 1 hour lunch
+                        
+                        const lunchElement = document.createElement('div');
+                        lunchElement.classList.add('lunch-break');
+                        lunchElement.innerHTML = `
+                            <span>${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}</span>
+                            <span>Lunch Break</span>
+                        `;
+                        scheduleContainer.appendChild(lunchElement);
+                        currentTime = new Date(lunchEndTime.getTime() + 10 * 60 * 1000); // 10 min transition after lunch
+                    }
+
+                    const talkStartTime = new Date(currentTime);
+                    const talkEndTime = new Date(talkStartTime.getTime() + talk.duration * 60 * 1000);
+
+                    const talkCard = document.createElement('div');
+                    talkCard.classList.add('talk-card');
+                    talkCard.innerHTML = `
+                        <span class="time">${formatTime(talkStartTime)} - ${formatTime(talkEndTime)}</span>
+                        <h2>${talk.title}</h2>
+                        <p class="speakers">Speaker(s): ${talk.speakers.join(', ')}</p>
+                        <p class="categories">
+                            ${talk.category.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                        </p>
+                        <p class="description">${talk.description}</p>
+                        <button class="toggle-description" data-target="description-${index}">Read more</button>
+                    `;
+                    scheduleContainer.appendChild(talkCard);
+
+                    // Add event listener for toggling description
+                    talkCard.querySelector('.toggle-description').addEventListener('click', (event) => {
+                        const descriptionElement = talkCard.querySelector('.description');
+                        descriptionElement.classList.toggle('show');
+                        event.target.textContent = descriptionElement.classList.contains('show') ? 'Read less' : 'Read more';
+                    });
+
+                    currentTime = new Date(talkEndTime.getTime() + 10 * 60 * 1000); // 10 min transition
+                });
+            };
+
+            renderSchedule(); // Initial render
+
+            const categorySearchInput = document.getElementById('categorySearch');
+            categorySearchInput.addEventListener('keyup', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                const filteredTalks = talksData.filter(talk => 
+                    talk.category.some(cat => cat.toLowerCase().includes(searchTerm))
+                );
+                renderSchedule(filteredTalks);
+            });
+        });
+</body>
+</html>
